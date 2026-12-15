@@ -99,7 +99,7 @@ The package is **`com.amitdev.amoledgboard`**, deliberately different from `com.
 
 ---
 
-## ⬇️ Install
+## 📥 Install
 
 ### Option A — adb (2 commands)
 
@@ -119,7 +119,7 @@ adb shell am start -a android.settings.INPUT_METHOD_SETTINGS   # then enable "Gb
 
 1. Open the **Gboard AMOLED** app icon → **Theme**.
 2. Tap a tile → preview appears → tick **Key borders** the way you like → **Apply**.
-3. If the colours don't change, see [`pm clear`](#theme-applies-but-the-keyboard-keeps-the-old-colours).
+3. If the colours don't change, see [`pm clear`](#-troubleshooting).
 
 ### Updating later
 
@@ -528,7 +528,7 @@ your IME enabled — just re-pick a theme.
 
 ---
 
-## ⚠️ Known limits
+## 🚧 Known limits
 
 - **Not Google-signed.** No Play Store updates, ever; self-signed with
   `keys/amoled.keystore` (password `amoled1911`) so *this* repo's builds upgrade
