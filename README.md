@@ -37,6 +37,7 @@
   - [Step 7 — Build, align, sign](#step-7--build-align-sign)
   - [Step 8 — Install and verify](#step-8--install-and-verify)
 - [How it works](#-how-it-works)
+- [Keeping up with Gboard updates](#-keeping-up-with-gboard-updates)
 - [The bug that made themes "revert"](#-the-bug-that-made-themes-revert)
 - [Troubleshooting](#-troubleshooting)
 - [Known limits](#-known-limits)
@@ -509,6 +510,40 @@ your IME enabled — just re-pick a theme.
 
 ---
 
+## 🔄 Keeping up with Gboard updates
+
+**This build never updates itself.** Play Store pushes go to Google's
+`com.google.android.inputmethod.latin`; this is `com.amitdev.amoledgboard`,
+signed with a key Google doesn't have. Nothing on your phone will ever move it
+to a newer Gboard — including a Gboard update, because the two packages coexist.
+
+The only reason to port is wanting a **newer Gboard feature**. When you do:
+
+```bash
+apktool d -f -o work/stock-new apkm-new/base.apk
+python3 tools/port_check.py work/stock-new      # ← tells you exactly what moved
+```
+
+`port_check.py` re-discovers the current layout instead of assuming 18.8.3 —
+picker array id, name-string mapping, all three smali anchors, manifest splits,
+dex layout — and prints a per-area verdict:
+
+```
+✅ picker array        APKTOOL_DUMMYVAL_0x7f03004a = 12 tiles
+⚠️  name mapping       no string at 0x7f140588 — offset may no longer be 0x33b
+⚠️  patch 1 default    pref key 0x7f1409ff not present — resource id changed
+✅ patch 2 whitelist   no forced-theme whitelist
+```
+
+Assets and the protobuf schema are stable across versions; **resource ids and
+obfuscated class names are not**. Every id baked into `tools/` is a snapshot of
+18.8.3 and gets re-measured on each port.
+
+Full runbook, what breaks per release, and what would end this project for good:
+**[docs/PORTING.md](docs/PORTING.md)**.
+
+---
+
 ## 🔧 Troubleshooting
 
 | Symptom | Cause | Fix |
@@ -554,11 +589,14 @@ your IME enabled — just re-pick a theme.
 │   ├── gen_themes.py        # 12 palettes → *.binarypb style sheets
 │   ├── pbdump.py            # human-readable dump of any theme binarypb
 │   ├── patch_smali.py       # 3 anchored, idempotent smali patches (+ --selftest)
+│   ├── port_check.py        # re-discover a new Gboard version's layout (+ --selftest)
 │   ├── patch_resources.py   # picker array, display names, package, split attrs
 │   └── build.sh             # apktool b → zipalign → apksigner → adb install
 ├── keys/
 │   └── amoled.keystore      # RSA-4096, pass amoled1911, alias amoled
-├── docs/screenshots/        # picker, preview, live keyboard
+├── docs/
+│   ├── PORTING.md           # runbook for porting to a new Gboard version
+│   └── screenshots/         # picker, preview, live keyboard
 ├── dist/                    # build output (git-ignored; releases carry the APK)
 └── README.md
 ```
@@ -567,6 +605,7 @@ Self-test without a Gboard tree:
 
 ```bash
 python3 tools/patch_smali.py --selftest
+python3 tools/port_check.py --selftest
 python3 tools/gen_themes.py --out /tmp/themes && python3 tools/pbdump.py /tmp/themes/style_sheet_color_red.binarypb
 ```
 
