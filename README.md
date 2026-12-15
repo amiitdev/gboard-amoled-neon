@@ -4,10 +4,10 @@
 
 **Twelve neon-on-black Gboard themes — ten of them ported 1:1 from [TermuxKeyboard](https://github.com/amiitdev/TermuxKeyboard) — plus the fix that makes voice typing work inside Termux.**
 
-[![Android](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white&style=flat-square)](#requirements)
-[![Gboard](https://img.shields.io/badge/Gboard-18.8.3.1022711984-4285F4?logo=google&logoColor=white&style=flat-square)](#requirements)
+[![Android](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white&style=flat-square)](#-requirements)
+[![Gboard](https://img.shields.io/badge/Gboard-18.8.3.1022711984-4285F4?logo=google&logoColor=white&style=flat-square)](#-requirements)
 [![Themes](https://img.shields.io/badge/themes-12-8B5CF6?style=flat-square)](#-the-themes)
-[![ABI](https://img.shields.io/badge/arch-arm64--v8a-555555?style=flat-square)](#requirements)
+[![ABI](https://img.shields.io/badge/arch-arm64--v8a-555555?style=flat-square)](#-requirements)
 [![License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/amiitdev/gboard-amoled-neon?style=flat-square&color=8B5CF6)](../../releases/latest)
 
