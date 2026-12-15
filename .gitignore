@@ -1,0 +1,16 @@
+# build output — the APK ships as a GitHub release asset, not in git
+dist/
+work/
+apkm/
+*.apk
+*.idsig
+
+# python
+__pycache__/
+*.py[cod]
+
+# editors / os
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
